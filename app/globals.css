@@ -11,24 +11,65 @@
   --color-trackr-text: #2D3748;
   
   --font-sans: "Geist Sans", "Inter", sans-serif;
+
+  /* Custom Fluid Animations */
+  --animate-gradient-slow: gradient-shift 12s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 @layer base {
   body {
     background-color: var(--color-trackr-bg);
     color: var(--color-trackr-text);
-    /* Remove the linen texture for a cleaner, matte finish like your app */
-    @apply antialiased selection:bg-trackr-primary/20;
+    /* Clean, matte finish like a high-end mobile OS */
+    @apply antialiased selection:bg-trackr-primary/20 transition-colors duration-500;
+  }
+
+  /* Smooth scroll for the "View Work" jump */
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-/* Re-using your app's button logic for the web reveal */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+@layer components {
+  .reveal {
+    opacity: 0;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Delay utilities for staggered reveals */
+  .reveal-delay-1 { animation-delay: 0.1s; }
+  .reveal-delay-2 { animation-delay: 0.2s; }
+  .reveal-delay-3 { animation-delay: 0.3s; }
+
+  /* Gradient Text Utility */
+  .text-fluid-gradient {
+    background: linear-gradient(-45deg, #1A1A1A, #666666, #DA1E28, #1A1A1A);
+    background-size: 400% 400%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: var(--animate-gradient-slow);
+  }
 }
 
-.reveal {
-  opacity: 0;
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* Custom selection color to match Andari Red */
+::selection {
+  background: rgba(218, 30, 40, 0.15);
+  color: #DA1E28;
 }
