@@ -2,75 +2,97 @@ import "@/app/globals.css";
 import React from 'react';
 
 export default function TrackrPrivacy() {
-  const lastUpdated = "April 26, 2026";
+  const lastUpdated = "April 22, 2026";
 
   return (
-    <main className="max-w-4xl mx-auto px-8 py-20 reveal font-sans">
+    <main className="max-w-4xl mx-auto px-8 py-24 font-sans antialiased">
       {/* HEADER */}
-      <div className="mb-12 border-b border-[#D1D1D6] pb-8">
-        <h1 className="text-4xl font-black tracking-tighter uppercase text-[#1C1C1E]">
+      <div className="mb-16 border-b border-[#D1D1D6] pb-10">
+        <h1 className="text-5xl font-black tracking-tighter uppercase text-[#1C1C1E]">
           Privacy <span className="text-[#DA1E28]">Policy</span>
         </h1>
-        <p className="text-[10px] font-black uppercase tracking-widest text-[#8E8E93] mt-2">
-          Trackr Utility // Andari Node // Last Updated: {lastUpdated}
+        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#8E8E93] mt-4 flex items-center gap-3">
+          <span>Trackr</span> 
+          <span className="w-1 h-1 bg-[#DA1E28] rounded-full" /> 
+          <span>Last Updated: {lastUpdated}</span>
         </p>
       </div>
 
-      <div className="space-y-12 text-[#252932] leading-relaxed font-medium">
-        {/* 1. INTRODUCTION */}
+      <div className="space-y-16 text-[#252932] leading-relaxed">
+        {/* 01 // IDENTITY */}
         <section>
-          <h2 className="text-sm font-black uppercase tracking-widest text-[#DA1E28] mb-4">01 // Introduction</h2>
-          <p className="text-sm leading-relaxed">
-            Andari (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to protecting your privacy. This Privacy Policy explains our practices regarding information collected through our mobile application, **Trackr**. We provide a &quot;Privacy-First&quot; experience, ensuring your personal and financial data remains under your total control.
+          <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#DA1E28] mb-6">01 // Identity & Scope</h2>
+          <p className="text-sm font-medium">
+            Andari (&quot;we&quot;, &quot;us&quot;, or &quot;the Studio&quot;) operates **Trackr**, a minimalist financial tracker tool. This policy explains how we handle information collected through our mobile application. Our architectural philosophy is built on data sovereignty—ensuring your financial data remains under your control.
           </p>
         </section>
 
-        {/* 2. COLLECTION */}
+        {/* 02 // DATA INFRASTRUCTURE */}
         <section>
-          <h2 className="text-sm font-black uppercase tracking-widest text-[#DA1E28] mb-4">02 // Information Collection & Use</h2>
-          <div className="space-y-4 text-sm">
-            <p>
-              <strong className="text-[#1C1C1E]">Authentication Data:</strong> To facilitate secure access, Trackr utilizes **Google Firebase Authentication**. When you sign in, we collect your email address and basic profile information. This data is managed by Firebase strictly for identity verification and account security.
-            </p>
-            <p>
-              <strong className="text-[#1C1C1E]">Local-Only Financial Data:</strong> Trackr is architected to function without transmitting your financial records to external servers. All budgets, entries, and categories are stored locally on your device. We have no access to this data.
-            </p>
-            <p>
-              <strong className="text-[#1C1C1E]">No Sensitive Credentials:</strong> We do not request or store your bank account details, login credentials, or any third-party financial identifiers.
-            </p>
+          <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#DA1E28] mb-6">02 // Infrastructure & Collection</h2>
+          <div className="grid md:grid-cols-2 gap-10">
+            <div className="space-y-4">
+              <h3 className="text-xs font-black uppercase tracking-widest text-[#1C1C1E]">Identity Orchestration</h3>
+              <p className="text-[13px] font-medium text-[#4A5568]">
+                We utilize **Google Firebase Authentication** to secure your account. We collect your email address solely to verify your identity and manage secure access to your wallets.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xs font-black uppercase tracking-widest text-[#1C1C1E]">Cloud Synchronization</h3>
+              <p className="text-[13px] font-medium text-[#4A5568]">
+                To facilitate **Shared Wallets**, encrypted financial entries are synchronized via **Firebase Firestore**. This allows real-time updates across multiple devices. No bank account numbers or sensitive credentials are ever requested or stored.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* 3. STORAGE & DELETION */}
-        <section>
-          <h2 className="text-sm font-black uppercase tracking-widest text-[#DA1E28] mb-4">03 // Data Storage & Security</h2>
-          <p className="text-sm leading-relaxed">
-            Your financial data is stored exclusively on your device and is protected by your device&apos;s built-in security measures. 
-            <strong> User Ownership:</strong> You are the sole owner of your data. <strong>Uninstalling the application will permanently delete all financial records stored within it.</strong> Because we do not use cloud storage for your financial entries, data recovery is not possible once the app is removed.
-          </p>
-        </section>
-
-        {/* 4. PERMISSIONS */}
-        <section>
-          <h2 className="text-sm font-black uppercase tracking-widest text-[#DA1E28] mb-4">04 // Permissions</h2>
-          <p className="text-sm">
-            Trackr may request **Notification** access to provide user-defined alerts, reminders, or budget updates. We do not request access to your camera, microphone, or external storage.
-          </p>
-        </section>
-
-        {/* 5. COMPLIANCE & CONTACT */}
-        <div className="grid md:grid-cols-2 gap-8 pt-8">
-          <section className="bg-[#F2F2F7] p-8 rounded-[20px]">
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-[#1C1C1E] mb-3">Compliance Node</h2>
-            <p className="text-[11px] font-bold text-[#718096]">
-              Our services do not address anyone under 13. We do not knowingly collect personal data from children.
+        {/* 03 // SECURITY & DELETION */}
+        <section id="deletion">
+          <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#DA1E28] mb-6">03 // Security & Data Deletion</h2>
+          <div className="space-y-6 text-sm font-medium">
+            <p>
+              All data is transmitted over secure SSL/TLS protocols. Data stored in our cloud infrastructure is tied to your unique UID (User ID) and is encrypted at rest. 
             </p>
-          </section>
+            <div className="bg-[#F2F2F7] p-8 rounded-[20px] border border-[#D1D1D6]">
+              <h3 className="text-[10px] font-black uppercase text-[#1C1C1E] mb-3">Request Data Deletion</h3>
+              <p className="text-[12px] leading-relaxed text-[#4A5568] mb-4">
+                In accordance with Google Play policies, you may request the deletion of your account and all associated data at any time. 
+              </p>
+              <p className="text-[12px] font-bold">
+                To initiate a request, email <span className="text-[#DA1E28]">darielperdiguerra@gmail.com</span> with the subject &quot;DATA DELETION REQUEST&quot;. 
+              </p>
+              <p className="text-[11px] mt-2 text-[#8E8E93]">
+                We will purge all Firebase records associated with your UID within 7 business days.
+              </p>
+            </div>
+          </div>
+        </section>
 
-          <section className="bg-[#1C1C1E] p-8 rounded-[20px] text-white">
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-[#DA1E28] mb-3">Contact Us</h2>
-            <p className="text-[11px] font-bold text-zinc-400 mb-1">Inquiries regarding Trackr:</p>
-            <p className="text-[13px] font-black uppercase tracking-tighter">darielperdiguerra@gmail.com</p>
+        {/* 04 // THIRD PARTY */}
+        <section>
+          <h2 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#DA1E28] mb-6">04 // Third-Party Services</h2>
+          <p className="text-sm font-medium">
+            We do not sell, trade, or transfer your information to outside parties. Our infrastructure is powered exclusively by <strong>Google Cloud Platform (Firebase)</strong> for the sole purpose of app functionality.
+          </p>
+        </section>
+
+        {/* 05 // COMPLIANCE & CONTACT */}
+        <div className="grid md:grid-cols-2 gap-6 pt-12">
+          <div className="border border-[#D1D1D6] p-10 rounded-[24px]">
+            <h2 className="text-[10px] font-black uppercase tracking-widest text-[#1C1C1E] mb-4">Regulatory Compliance</h2>
+            <p className="text-[11px] font-bold text-[#8E8E93] leading-loose">
+              Trackr complies with Google Play Developer Policies regarding financial data privacy. We do not collect high-risk financial data, government identifiers, or data from children under 13.
+            </p>
+          </div>
+
+          <section className="bg-[#1C1C1E] p-10 rounded-[24px] text-white">
+            <h2 className="text-[10px] font-black uppercase tracking-widest text-[#DA1E28] mb-4">Legal Inquiry</h2>
+            <p className="text-[11px] font-bold text-zinc-400 mb-2 uppercase">Developer Contact:</p>
+            <p className="text-lg font-black tracking-tighter uppercase mb-6">Dariel Perdiguerra</p>
+            <div className="space-y-1">
+              <p className="text-[10px] font-black text-[#DA1E28] uppercase tracking-[0.2em]">Email</p>
+              <p className="text-[13px] font-black tracking-tight">darielperdiguerra@gmail.com</p>
+            </div>
           </section>
         </div>
       </div>
