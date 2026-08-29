@@ -15,7 +15,7 @@ export const Footer = () => {
     setStatus("loading");
     setErrorMessage("");
 
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://andari-feedback-api.onrender.com";
+    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://andari-support-api.onrender.com";
 
     try {
       const res = await fetch(`${baseUrl}/api/v1/feedback`, {
@@ -78,7 +78,7 @@ export const Footer = () => {
                   <a href="mailto:darielperdiguerra@gmail.com" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Inquiries</a>
                   <a href="/support" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Technical Support</a>
                   
-                  {/* FEEDBACK POPOUT TRIGGER */}
+                  {/* ALWAYS VISIBLE FEEDBACK BUTTON */}
                   <button 
                     onClick={() => setIsOpen(true)}
                     className="text-left text-[10px] font-bold text-[#DA1E28] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest cursor-pointer"
