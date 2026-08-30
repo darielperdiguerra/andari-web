@@ -60,14 +60,32 @@ export const Footer = () => {
               </p>
             </div>
 
-            {/* LEGAL & COMPLIANCE NODES */}
-            <div className="grid grid-cols-2 gap-16">
+            {/* LEGAL, PLATFORM & COMPLIANCE NODES */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-12 sm:gap-16">
               {/* Trackr App Legal */}
               <div className="space-y-4">
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#DA1E28]">Trackr</h4>
                 <div className="flex flex-col gap-2">
                   <a href="/trackr/privacy" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Privacy Policy</a>
                   <a href="/trackr/terms" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Terms of Service</a>
+                </div>
+              </div>
+
+              {/* IoT Alert Platform */}
+              <div className="space-y-4">
+                <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1A1A1A]">Telemetry</h4>
+                <div className="flex flex-col gap-2">
+                  <a href="/iotalerts" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest flex items-center gap-1.5">
+                    IoT Alerts
+                  </a>
+                  <a 
+                    href="https://andari-iotalert.onrender.com/swagger/index.html" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-[9px] font-mono text-[#0070F3] hover:underline uppercase tracking-wider"
+                  >
+                    API Spec ↗
+                  </a>
                 </div>
               </div>
 
