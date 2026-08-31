@@ -15,7 +15,7 @@ export const Footer = () => {
     setStatus("loading");
     setErrorMessage("");
 
-    const baseUrl = process.env.NEXT_PUBLIC_SUPPORT_API_URL || "https://andari-api.onrender.com";
+    const baseUrl = process.env.NEXT_PUBLIC_SUPPORT_API_URL || "https://andari-support-service.onrender.com";
 
     try {
       const res = await fetch(`${baseUrl}/api/v1/feedback`, {

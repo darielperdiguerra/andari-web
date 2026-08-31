@@ -13,7 +13,7 @@ export interface AppConfigResponse {
 }
 
 export async function getAppConfig(appName: string): Promise<AppConfigResponse | null> {
-  const baseUrl = process.env.NEXT_PUBLIC_SUPPORT_API_URL || "https://andari-support.onrender.com";
+  const baseUrl = process.env.NEXT_PUBLIC_SUPPORT_API_URL || "https://andari-support-service.onrender.com/";
 
   try {
     const res = await fetch(`${baseUrl}/api/v1/announcements/${appName}`, {

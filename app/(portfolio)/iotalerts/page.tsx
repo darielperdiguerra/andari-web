@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const IOT_API_BASE = process.env.NEXT_PUBLIC_IOT_API_URL || "https://andari-iotalert.onrender.com";
+const IOT_API_BASE = process.env.NEXT_PUBLIC_IOT_API_URL || "https://andari-alerting-service.onrender.com";
 
 interface ActiveAlertRecord {
   messageId: string;
