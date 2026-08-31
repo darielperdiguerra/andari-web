@@ -4,9 +4,7 @@ import { useState } from "react";
 
 export const Footer = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [category, setCategory] = useState("feedback");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -21,21 +19,15 @@ export const Footer = () => {
       const res = await fetch(`${baseUrl}/api/v1/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          message,
-          category,
-          sourceApp: "Andari Web",
-        }),
+        body: JSON.stringify({ message }),
       });
 
       if (!res.ok) {
         const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.detail || "Failed to submit feedback.");
+        throw new Error(errorData.error || errorData.detail || "Failed to submit message.");
       }
 
       setStatus("success");
-      setEmail("");
       setMessage("");
       setTimeout(() => {
         setIsOpen(false);
@@ -71,7 +63,7 @@ export const Footer = () => {
                 </div>
               </div>
 
-              {/* IoT Alert Platform */}
+              {/* Telemetry */}
               <div className="space-y-4">
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1A1A1A]">Telemetry</h4>
                 <div className="flex flex-col gap-2">
@@ -96,12 +88,12 @@ export const Footer = () => {
                   <a href="mailto:darielperdiguerra@gmail.com" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Inquiries</a>
                   <a href="/support" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest">Technical Support</a>
                   
-                  {/* ALWAYS VISIBLE FEEDBACK BUTTON */}
+                  {/* FEEDBACK BUTTON */}
                   <button 
                     onClick={() => setIsOpen(true)}
                     className="text-left text-[10px] font-bold text-[#DA1E28] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest cursor-pointer"
                   >
-                    Send Feedback
+                    Send Message
                   </button>
                 </div>
               </div>
@@ -123,8 +115,8 @@ export const Footer = () => {
             
             <div className="flex justify-between items-center border-b border-[#EDEDED] pb-4">
               <div>
-                <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#1A1A1A]">Send Feedback</h3>
-                <p className="text-[11px] text-[#A1A1A1] mt-0.5">Help us optimize the platform.</p>
+                <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#1A1A1A]">Send Message</h3>
+                <p className="text-[11px] text-[#A1A1A1] mt-0.5">Quick test message dispatch via Resend.</p>
               </div>
               <button 
                 onClick={() => setIsOpen(false)} 
@@ -136,8 +128,8 @@ export const Footer = () => {
 
             {status === "success" ? (
               <div className="py-8 text-center space-y-2">
-                <p className="text-xs font-black uppercase tracking-widest text-[#1A1A1A]">Feedback Transmitted</p>
-                <p className="text-[11px] text-[#A1A1A1]">Thank you for your submission.</p>
+                <p className="text-xs font-black uppercase tracking-widest text-[#1A1A1A]">Message Dispatched</p>
+                <p className="text-[11px] text-[#A1A1A1]">Check your inbox for the Resend notification.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -146,40 +138,13 @@ export const Footer = () => {
                 )}
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#1A1A1A]">Email Address</label>
-                  <input 
-                    type="email" 
-                    required 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="user@domain.com"
-                    className="w-full px-3 py-2 text-xs border border-[#EDEDED] rounded-md focus:outline-none focus:border-[#1A1A1A]"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#1A1A1A]">Category</label>
-                  <select 
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#EDEDED] rounded-md focus:outline-none focus:border-[#1A1A1A] bg-white"
-                  >
-                    <option value="feedback">General Feedback</option>
-                    <option value="bug">Bug Report</option>
-                    <option value="feature">Feature Request</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-[#1A1A1A]">Message</label>
                   <textarea 
                     required 
-                    minLength={10}
-                    maxLength={1000}
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Provide detailed feedback or steps to reproduce an issue..."
+                    placeholder="Enter your message..."
                     className="w-full px-3 py-2 text-xs border border-[#EDEDED] rounded-md focus:outline-none focus:border-[#1A1A1A] resize-none"
                   />
                 </div>
@@ -194,10 +159,10 @@ export const Footer = () => {
                   </button>
                   <button 
                     type="submit" 
-                    disabled={status === "loading"}
+                    disabled={status === "loading" || !message.trim()}
                     className="w-1/2 py-2.5 text-[10px] font-bold uppercase tracking-widest text-white bg-[#1A1A1A] rounded-md hover:bg-[#333333] transition-colors disabled:opacity-50"
                   >
-                    {status === "loading" ? "Sending..." : "Submit"}
+                    {status === "loading" ? "Sending..." : "Send"}
                   </button>
                 </div>
               </form>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const IOT_API_BASE = process.env.NEXT_PUBLIC_IOT_API_URL || "https://andari-alerting-service.onrender.com";
+const IOT_API_BASE = process.env.NEXT_PUBLIC_ALERTING_API_URL || "https://andari-iotalert.onrender.com";
 
 interface ActiveAlertRecord {
   messageId: string;
@@ -14,6 +14,7 @@ interface ActiveAlertRecord {
 }
 
 interface AlertLogRecord {
+  correlationId?: string; // Persistent ID for notification correlation
   messageId: string;
   deviceId: string;
   mainAlertCode: string;
@@ -65,7 +66,7 @@ export default function IotAlertsPage() {
                   alertType: Number(alertType),
                 },
               ]
-            : [], // Empty array triggers clear logic in API
+            : [], // Empty array triggers clear logic & recovery notification in API
       },
     };
 
@@ -76,9 +77,8 @@ export default function IotAlertsPage() {
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) throw new Error("API request failed.");
+      if (!res.ok) throw new Error(`API HTTP Error: ${res.status}`);
 
-      const data = await res.json();
       setActionStatus(
         action === "raise"
           ? `Alert raised for ${deviceId} (Code: ${mainAlertCode}/${subAlertCode})`
@@ -87,7 +87,7 @@ export default function IotAlertsPage() {
 
       // Auto-refresh active query and logs
       fetchActiveAlerts();
-      if (logDeviceId === deviceId) fetchLogsForDevice(deviceId);
+      fetchLogsForDevice(deviceId);
     } catch (err: any) {
       setActionStatus(`Error: ${err.message || "Failed to transmit payload"}`);
     } finally {
@@ -151,7 +151,7 @@ export default function IotAlertsPage() {
               Telemetry & IoT Alerts
             </h1>
             <p className="text-xs text-[#A1A1A1] mt-1 italic">
-              Interactive test console for Andari IoT Alert API
+              Interactive test console for Andari IoT Alert Pipeline
             </p>
           </div>
           <a
@@ -171,7 +171,7 @@ export default function IotAlertsPage() {
               1. Ingest or Clear Alert Payload
             </h2>
             <p className="text-[11px] text-[#A1A1A1] mt-0.5">
-              Send active codes or pass an empty list to resolve alerts for a device.
+              Send active codes or pass an empty list to resolve alerts and trigger recovery notifications.
             </p>
           </div>
 
@@ -355,6 +355,7 @@ export default function IotAlertsPage() {
               <thead>
                 <tr className="border-b border-[#EDEDED] text-[9px] font-black uppercase tracking-wider text-[#A1A1A1]">
                   <th className="py-2">Status</th>
+                  <th className="py-2">Correlation ID</th>
                   <th className="py-2">Main Code</th>
                   <th className="py-2">Sub Code</th>
                   <th className="py-2">Raised At</th>
@@ -364,13 +365,13 @@ export default function IotAlertsPage() {
               <tbody className="divide-y divide-[#EDEDED]">
                 {isLoadingLogs ? (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-[11px] text-[#A1A1A1]">
+                    <td colSpan={6} className="py-6 text-center text-[11px] text-[#A1A1A1]">
                       Loading device history...
                     </td>
                   </tr>
                 ) : deviceLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-[11px] text-[#A1A1A1] italic">
+                    <td colSpan={6} className="py-6 text-center text-[11px] text-[#A1A1A1] italic">
                       No log history recorded for this device yet.
                     </td>
                   </tr>
@@ -387,6 +388,9 @@ export default function IotAlertsPage() {
                         >
                           {log.status}
                         </span>
+                      </td>
+                      <td className="py-2.5 font-mono text-[10px] text-[#0070F3]">
+                        {log.correlationId ? `${log.correlationId.slice(0, 8)}...` : "—"}
                       </td>
                       <td className="py-2.5 font-mono">{log.mainAlertCode}</td>
                       <td className="py-2.5 font-mono">{log.subAlertCode}</td>
