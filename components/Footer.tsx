@@ -70,14 +70,6 @@ export const Footer = () => {
                   <a href="/iotalerts" className="text-[10px] font-bold text-[#A1A1A1] hover:text-[#1A1A1A] transition-colors uppercase tracking-widest flex items-center gap-1.5">
                     IoT Alerts
                   </a>
-                  <a 
-                    href="https://andari-iotalert.onrender.com/swagger/index.html" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-[9px] font-mono text-[#0070F3] hover:underline uppercase tracking-wider"
-                  >
-                    API Spec ↗
-                  </a>
                 </div>
               </div>
 
