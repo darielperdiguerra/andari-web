@@ -14,37 +14,33 @@ interface ActiveAlertRecord {
 }
 
 interface AlertLogRecord {
-  correlationId?: string; // Persistent ID for notification correlation
+  correlationId?: string;
   messageId: string;
   deviceId: string;
   mainAlertCode: string;
   subAlertCode: string;
   alertType: number;
-  status: string; // "Active" | "Cleared"
+  status: string;
   raisedAt: string;
   clearedAt: string | null;
 }
 
 export default function IotAlertsPage() {
-  // Ingest/Clear Form State
-  const [deviceId, setDeviceId] = useState("DEV-1002");
-  const [mainAlertCode, setMainAlertCode] = useState("232");
-  const [subAlertCode, setSubAlertCode] = useState("22221");
+  const [deviceId, setDeviceId] = useState("DEV-1001");
+  const [mainAlertCode, setMainAlertCode] = useState("1");
+  const [subAlertCode, setSubAlertCode] = useState("0");
   const [alertType, setAlertType] = useState<number>(0);
   const [isIngesting, setIsIngesting] = useState(false);
   const [actionStatus, setActionStatus] = useState<string | null>(null);
 
-  // Active Query State
-  const [queryDeviceIds, setQueryDeviceIds] = useState("DEV-1002");
+  const [queryDeviceIds, setQueryDeviceIds] = useState("DEV-1001");
   const [activeAlerts, setActiveAlerts] = useState<ActiveAlertRecord[]>([]);
   const [isQuerying, setIsQuerying] = useState(false);
 
-  // History Logs State
-  const [logDeviceId, setLogDeviceId] = useState("DEV-1002");
+  const [logDeviceId, setLogDeviceId] = useState("DEV-1001");
   const [deviceLogs, setDeviceLogs] = useState<AlertLogRecord[]>([]);
   const [isLoadingLogs, setIsLoadingLogs] = useState(false);
 
-  // 1. Ingest Alert or Clear Active Alert
   const handleIngestOrClear = async (action: "raise" | "clear") => {
     setIsIngesting(true);
     setActionStatus(null);
@@ -66,7 +62,7 @@ export default function IotAlertsPage() {
                   alertType: Number(alertType),
                 },
               ]
-            : [], // Empty array triggers clear logic & recovery notification in API
+            : [],
       },
     };
 
@@ -79,23 +75,24 @@ export default function IotAlertsPage() {
 
       if (!res.ok) throw new Error(`API HTTP Error: ${res.status}`);
 
+      const sentTime = new Date().toLocaleTimeString();
+
       setActionStatus(
         action === "raise"
-          ? `Alert raised for ${deviceId} (Code: ${mainAlertCode}/${subAlertCode})`
-          : `Active alerts cleared for device ${deviceId}`
+          ? `[Sent at ${sentTime}] Alert raised for ${deviceId} (Code: ${mainAlertCode}/${subAlertCode})`
+          : `[Cleared at ${sentTime}] Active alerts cleared for device ${deviceId}`
       );
 
-      // Auto-refresh active query and logs
-      fetchActiveAlerts();
-      fetchLogsForDevice(deviceId);
+      // fetchActiveAlerts();
+      // fetchLogsForDevice(deviceId);
     } catch (err: any) {
-      setActionStatus(`Error: ${err.message || "Failed to transmit payload"}`);
+      const sentTime = new Date().toLocaleTimeString();
+      setActionStatus(`[${sentTime}] Error: ${err.message || "Failed to transmit payload"}`);
     } finally {
       setIsIngesting(false);
     }
   };
 
-  // 2. Query Active Alerts
   const fetchActiveAlerts = async () => {
     setIsQuerying(true);
     const deviceIdsArray = queryDeviceIds
@@ -121,7 +118,6 @@ export default function IotAlertsPage() {
     }
   };
 
-  // 3. Fetch Device History Logs
   const fetchLogsForDevice = async (targetDeviceId: string) => {
     if (!targetDeviceId.trim()) return;
     setIsLoadingLogs(true);
@@ -144,7 +140,6 @@ export default function IotAlertsPage() {
   return (
     <main className="min-h-screen bg-[#FBFBFB] text-[#1A1A1A] py-16 px-6 font-sans">
       <div className="max-w-5xl mx-auto space-y-12">
-        {/* PAGE HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EDEDED] pb-6">
           <div>
             <h1 className="text-xl font-black uppercase tracking-[0.2em] text-[#1A1A1A]">
@@ -243,9 +238,10 @@ export default function IotAlertsPage() {
           </div>
 
           {actionStatus && (
-            <p className="text-[11px] font-mono text-[#0070F3] bg-[#0070F3]/5 p-2.5 rounded border border-[#0070F3]/20">
-              {actionStatus}
-            </p>
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#0070F3] bg-[#0070F3]/5 p-2.5 rounded border border-[#0070F3]/20">
+              <span className="w-2 h-2 rounded-full bg-[#0070F3] animate-pulse"></span>
+              <p>{actionStatus}</p>
+            </div>
           )}
         </section>
 
@@ -285,7 +281,6 @@ export default function IotAlertsPage() {
             </button>
           </div>
 
-          {/* ACTIVE ALERTS TABLE */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
@@ -349,7 +344,6 @@ export default function IotAlertsPage() {
             </button>
           </div>
 
-          {/* LOGS TABLE */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
